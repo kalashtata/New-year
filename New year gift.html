@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Betuu 💗</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Georgia, serif;
+    background: linear-gradient(135deg,#ffe0eb,#ffc0d9,#fff0f5);
+    color: #873d60;
+    overflow-x: hidden;
+}
+
+.container {
+    position: relative;
+    z-index: 2;
+    width: 90%;
+    max-width: 650px;
+    margin: 55px auto;
+    padding: 40px 25px;
+    text-align: center;
+    background: rgba(255,255,255,.8);
+    border-radius: 28px;
+    box-shadow: 0 15px 50px #d94b7c30;
+}
+
+.tag {
+    letter-spacing: 4px;
+    font-size: 11px;
+    color: #d45b8c;
+}
+
+h1 {
+    font-size: clamp(38px,8vw,60px);
+    color: #e84d88;
+    margin: 20px 0;
+}
+
+.main-heart {
+    font-size: 75px;
+    animation: beat 1.5s infinite;
+}
+
+@keyframes beat {
+    50% { transform: scale(1.2); }
+}
+
+p {
+    line-height: 1.8;
+    margin: 18px 0;
+}
+
+button {
+    border: none;
+    background: linear-gradient(135deg,#ff70a5,#e84383);
+    color: white;
+    padding: 14px 24px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 14px;
+    margin: 8px;
+    transition: .3s;
+}
+
+button:hover {
+    transform: translateY(-3px);
+}
+
+/* Love letter */
+
+.letter {
+    display: none;
+    background: #fff3f7;
+    padding: 25px;
+    margin-top: 25px;
+    border-radius: 20px;
+    text-align: left;
+    line-height: 2;
+    animation: appear .5s;
+}
+
+.letter.show {
+    display: block;
+}
+
+/* Surprise */
+
+#surprise {
+    display: none;
+    margin-top: 25px;
+    font-size: 20px;
+    line-height: 1.8;
+    color: #e84383;
+    animation: appear .7s;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Reasons section */
+
+.reasons {
+    margin-top: 35px;
+    padding: 20px;
+    background: #fff0f5;
+    border-radius: 20px;
+}
+
+.reasons h2 {
+    color: #e84383;
+    margin-bottom: 15px;
+}
+
+.reason-card {
+    background: white;
+    padding: 17px;
+    margin: 12px 0;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px #e8438315;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.reason-card:hover {
+    transform: scale(1.03);
+    background: #ffe4ee;
+}
+
+.reason-text {
+    display: none;
+    margin-top: 10px;
+    color: #c34d7c;
+    line-height: 1.7;
+}
+
+.reason-text.show {
+    display: block;
+}
+
+/* Floating hearts */
+
+.heart {
+    position: fixed;
+    bottom: -40px;
+    pointer-events: none;
+    animation: floatUp linear forwards;
+    z-index: 0;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+footer {
+    margin-top: 30px;
+    font-size: 13px;
+    color: #c56b8d;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="tag">A LITTLE SURPRISE FOR YOU</div>
+
+    <h1>Hey Betuu 💗</h1>
+
+    <div class="main-heart">💕</div>
+
+    <p>
+        This little website is made especially for you.
+        I hope it brings a smile to your face. 🌷
+    </p>
+
+    <button onclick="toggleLetter()">
+        Open Your Love Letter 💌
+    </button>
+
+    <div class="letter" id="letter">
+        <h2>Dear Betuu 🌸</h2>
+
+        <p>
+            Sometimes the smallest moments become
+            the most beautiful memories.
+
+            Thank you for all the smiles and laughter.
+
+            I hope you always stay happy,
+            keep shining and never forget
+            how special you are. 💗
+        </p>
+
+        <p style="text-align:right">
+            With lots of love ❤️
+        </p>
+    </div>
+
+    <br>
+
+    <button onclick="showSurprise()">
+        One Little Surprise ✨
+    </button>
+
+    <div id="surprise">
+        🌷 You deserve all the happiness
+        in the world!
+
+        <br><br>
+        Sending you a million virtual hearts! 💕
+    </div>
+
+    <!-- Reasons section -->
+
+    <div class="reasons">
+
+        <h2>Reasons Why You're Special 💖</h2>
+
+        <div class="reason-card" onclick="toggleReason(0)">
+            🌸 Your Smile
+            <div class="reason-text">
+                Your smile can make an ordinary
+                day feel a little more special.
+            </div>
+        </div>
+
+        <div class="reason-card" onclick="toggleReason(1)">
+            💗 Your Personality
+            <div class="reason-text">
+                The little things that make you
+                who you are are worth celebrating.
+            </div>
+        </div>
+
+        <div class="reason-card" onclick="toggleReason(2)">
+            ✨ Your Kindness
+            <div class="reason-text">
+                The way you care and bring happiness
+                to others is something beautiful.
+            </div>
+        </div>
+
+        <div class="reason-card" onclick="toggleReason(3)">
+            🦋 Simply Being You
+            <div class="reason-text">
+                No reason needed. You're special
+                just the way you are.
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        Made with care, just for Betuu 💗
+        <br>
+        © 2026
+    </footer>
+
+</div>
+
+<script>
+
+// Floating hearts
+
+function createHeart() {
+
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+
+    const hearts = ["💗","💕","💖","🌸","💘"];
+
+    heart.innerHTML =
+        hearts[Math.floor(Math.random()*hearts.length)];
+
+    heart.style.left = Math.random()*100 + "vw";
+
+    heart.style.fontSize =
+        (15 + Math.random()*25) + "px";
+
+    const duration = 4 + Math.random()*4;
+
+    heart.style.animationDuration = duration + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), duration*1000);
+}
+
+setInterval(createHeart,450);
+
+
+// Love letter
+
+function toggleLetter() {
+
+    document.getElementById("letter")
+        .classList.toggle("show");
+
+}
+
+
+// Surprise
+
+function showSurprise() {
+
+    const surprise = document.getElementById("surprise");
+
+    surprise.style.display = "block";
+
+    for(let i=0; i<20; i++) {
+        setTimeout(createHeart,i*100);
+    }
+
+}
+
+
+// Reasons
+
+function toggleReason(index) {
+
+    const reasons =
+        document.querySelectorAll(".reason-text");
+
+    reasons[index].classList.toggle("show");
+
+}
+
+</script>
+
+</body>
+</html>
